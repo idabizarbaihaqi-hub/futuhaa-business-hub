@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+
+- Role dashboards share one route, `src/routes/app.$role.$view.tsx`; each role has its own shell in `src/components/dash/shells.tsx`. Why: every role must keep a distinct layout and navigation.
+- Nav items without a hand-built screen render `ModuleView` from `src/data/modules.ts`. Why: one flat data shape per module is easy to swap for a real data source later.
+- All sample data lives in `src/data/`; components never hardcode business data. Why: a backend replaces these files without touching UI.
